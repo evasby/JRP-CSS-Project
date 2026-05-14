@@ -1,0 +1,75 @@
+@use 'variables' as *;
+@use 'mixins' as *;
+
+.services {
+  text-align: center;
+  @include section-padding;
+
+  &__eyebrow { @include eyebrow; }
+
+  &__title {
+    @include section-heading;
+    margin-bottom: 60px;
+
+    @include desktop-up {
+      margin-bottom: 80px;
+    }
+  }
+
+  &__grid {
+    display: grid;
+    gap: 32px;
+    grid-template-columns: 1fr;
+
+    @include tablet-up {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    @include desktop-up {
+      grid-template-columns: repeat(3, 1fr);
+      gap: 39px;
+    }
+  }
+}
+
+.service-card {
+  @include card-shadow;
+  border-radius: $radius-lg;
+  padding: 56px 36px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 24px;
+
+  &__icon {
+    width: 76px;
+    height: 76px;
+    object-fit: contain;
+  }
+
+  &__title {
+    font-family: $font-display;
+    font-weight: 700;
+    font-size: clamp(26px, 3vw, 36px);
+    line-height: 1.2;
+    color: $color-heading;
+    margin: 0;
+  }
+
+  &__text {
+    font-family: $font-display;
+    font-weight: 400;
+    font-size: 18px;
+    line-height: 1.6;
+    color: $color-text;
+    opacity: 0.85;
+    margin: 0;
+    flex: 1;
+  }
+
+  &__btn {
+    @include btn-primary;
+    margin-top: 12px;
+  }
+}

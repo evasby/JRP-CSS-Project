@@ -1,0 +1,68 @@
+@use 'variables' as *;
+@use 'mixins' as *;
+
+.footer {
+  border-top: 2px solid rgba(235, 234, 237, 0.5);
+  padding: 36px 0;
+
+  &__inner {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    align-items: center;
+
+    @include desktop-up {
+      flex-direction: row;
+      justify-content: space-between;
+      gap: 32px;
+    }
+  }
+
+  &__brand {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    font-family: $font-ui;
+    font-size: 16px;
+    color: $color-heading-alt;
+    opacity: 0.7;
+    text-align: center;
+
+    img {
+      width: 90px;
+      height: auto;
+    }
+  }
+
+  &__nav {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px 32px;
+
+    a {
+      font-family: $font-ui;
+      font-size: 16px;
+      color: $color-heading-alt;
+      transition: color $transition-fast;
+
+      &:hover { color: $color-accent; }
+    }
+  }
+
+  &__socials {
+    display: flex;
+    gap: 20px;
+
+    a {
+      color: $color-heading-alt;
+      font-size: 18px;
+      transition: color $transition-fast, transform $transition-fast;
+
+      &:hover {
+        color: $color-accent;
+        transform: translateY(-2px);
+      }
+    }
+  }
+}

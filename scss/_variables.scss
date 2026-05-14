@@ -1,0 +1,43 @@
+// Colors
+$color-bg:           #FFFFFF;
+$color-heading:      #0B1B35;
+$color-heading-alt:  #1E0E62;
+$color-text:         #000000;
+$color-muted:        #8A898E;
+$color-text-soft:    rgba(21, 20, 57, 0.4);
+$color-accent:       #FF6600;
+$color-accent-hover: #E65A00;
+$color-secondary:    #482BE7;
+$color-secondary-hover: #3A22C2;
+$color-stars:        #FEBB43;
+$color-grey-light:   #F1F1F1;
+$color-grey-border:  #EBEAED;
+
+// Typography
+$font-display: 'Manrope', sans-serif;
+$font-ui:      'DM Sans', sans-serif;
+$font-input:   'Roboto', sans-serif;
+
+// Layout
+$container-max:  1170px;
+$gutter-desktop: 135px;
+
+// Radius
+$radius-sm:    10px;
+$radius-md:    12px;
+$radius-lg:    28px;
+$radius-pill:  100px;
+$radius-input: 49px;
+
+// Shadow
+$shadow-card: 0 30px 60px rgba(0, 0, 0, 0.08);
+$shadow-soft: 0 20px 40px rgba(0, 0, 0, 0.06);
+$shadow-lift: 0 35px 70px rgba(0, 0, 0, 0.12);
+
+// Breakpoints
+$bp-mobile: 640px;
+$bp-tablet: 1024px;
+
+// Transitions
+$transition-fast:   180ms ease-out;
+$transition-medium: 280ms ease-out;

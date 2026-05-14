@@ -1,0 +1,101 @@
+@use 'variables' as *;
+@use 'mixins' as *;
+
+.team {
+  text-align: center;
+  @include section-padding;
+
+  &__eyebrow { @include eyebrow; }
+
+  &__title {
+    @include section-heading;
+    margin-bottom: 60px;
+
+    @include desktop-up {
+      margin-bottom: 80px;
+    }
+  }
+
+  &__grid {
+    display: grid;
+    gap: 32px;
+    grid-template-columns: 1fr;
+
+    @include tablet-up {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    @include desktop-up {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+}
+
+.member-card {
+  @include card-shadow;
+  background: #fff;
+  border-radius: $radius-sm;
+  padding: 70px 24px 32px;
+  position: relative;
+  text-align: center;
+
+  &__avatar {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin: 0 auto 24px;
+    border: 4px solid #fff;
+    box-shadow: $shadow-soft;
+  }
+
+  &__name {
+    font-family: $font-ui;
+    font-weight: 500;
+    font-size: 22px;
+    line-height: 1.3;
+    color: $color-heading-alt;
+    margin: 0 0 8px;
+  }
+
+  &__role {
+    font-family: $font-ui;
+    font-weight: 700;
+    font-size: 14px;
+    letter-spacing: 0.14em;
+    color: $color-muted;
+    text-transform: uppercase;
+    margin: 0 0 24px;
+  }
+
+  &__socials {
+    display: flex;
+    justify-content: center;
+    border-top: 1px solid $color-grey-border;
+    padding-top: 18px;
+
+    a {
+      flex: 1;
+      padding: 10px 0;
+      color: $color-muted;
+      font-size: 18px;
+      transition: color $transition-fast, transform $transition-fast;
+      position: relative;
+
+      &:not(:last-child)::after {
+        content: '';
+        position: absolute;
+        right: 0;
+        top: 25%;
+        bottom: 25%;
+        width: 1px;
+        background: $color-grey-border;
+      }
+
+      &:hover {
+        color: $color-accent;
+        transform: translateY(-2px);
+      }
+    }
+  }
+}

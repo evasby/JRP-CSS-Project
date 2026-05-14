@@ -1,0 +1,14 @@
+{
+  "name": "agency-landing-page",
+  "version": "1.0.0",
+  "description": "Responsive agency landing page built with HTML, CSS and SASS, based on a Figma community design.",
+  "private": true,
+  "scripts": {
+    "build": "sass scss/style.scss css/style.css --style=expanded --no-source-map",
+    "build:min": "sass scss/style.scss css/style.css --style=compressed --no-source-map",
+    "watch": "sass --watch scss/style.scss:css/style.css --style=expanded"
+  },
+  "devDependencies": {
+    "sass": "^1.77.0"
+  }
+}

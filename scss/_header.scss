@@ -1,0 +1,169 @@
+@use 'variables' as *;
+@use 'mixins' as *;
+
+.header {
+  position: relative;
+  padding: 30px 0;
+
+  @include desktop-up {
+    padding: 48px 0;
+  }
+
+  &__inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+  }
+
+  &__logo img {
+    width: 140px;
+    height: auto;
+
+    @include desktop-up {
+      width: 200px;
+    }
+  }
+
+  // Hamburger (mobile only)
+  &__toggle {
+    display: none;
+  }
+
+  &__burger {
+    display: inline-flex;
+    flex-direction: column;
+    gap: 5px;
+    padding: 10px;
+    background: none;
+    border: none;
+    cursor: pointer;
+
+    span {
+      width: 26px;
+      height: 2px;
+      background: $color-heading;
+      border-radius: 2px;
+      transition: transform $transition-fast, opacity $transition-fast;
+    }
+
+    @include desktop-up {
+      display: none;
+    }
+  }
+
+  &__nav-wrap {
+    display: flex;
+    align-items: center;
+    gap: 60px;
+  }
+
+  // Mobile: hide nav, show via :checked
+  @media (max-width: $bp-tablet) {
+    &__nav-wrap {
+      position: absolute;
+      top: 100%;
+      left: 0;
+      right: 0;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 0;
+      background: #fff;
+      box-shadow: $shadow-card;
+      padding: 16px 24px 24px;
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height $transition-medium, padding $transition-medium;
+      z-index: 100;
+    }
+
+    &__toggle:checked ~ &__nav-wrap {
+      max-height: 600px;
+      padding: 16px 24px 24px;
+    }
+
+    &__toggle:checked ~ &__burger span:nth-child(1) {
+      transform: translateY(7px) rotate(45deg);
+    }
+    &__toggle:checked ~ &__burger span:nth-child(2) {
+      opacity: 0;
+    }
+    &__toggle:checked ~ &__burger span:nth-child(3) {
+      transform: translateY(-7px) rotate(-45deg);
+    }
+  }
+}
+
+.nav {
+  &__list {
+    display: flex;
+    gap: 40px;
+
+    @media (max-width: $bp-tablet) {
+      flex-direction: column;
+      gap: 12px;
+      padding: 12px 0;
+    }
+  }
+
+  &__link {
+    font-family: $font-display;
+    font-size: 18px;
+    font-weight: 500;
+    color: $color-text;
+    transition: color $transition-fast;
+    position: relative;
+
+    &::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 100%;
+      bottom: -6px;
+      height: 2px;
+      background: $color-accent;
+      transition: right $transition-fast;
+    }
+
+    &:hover {
+      color: $color-accent;
+
+      &::after { right: 0; }
+    }
+
+    &--active {
+      font-weight: 700;
+
+      &::after { right: 0; }
+    }
+  }
+}
+
+.account {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+
+  @media (max-width: $bp-tablet) {
+    border-top: 1px solid $color-grey-border;
+    padding-top: 16px;
+    margin-top: 8px;
+  }
+
+  &__login {
+    font-family: $font-display;
+    font-size: 18px;
+    font-weight: 500;
+    color: $color-text;
+    transition: color $transition-fast;
+
+    &:hover { color: $color-accent; }
+  }
+
+  &__signup {
+    @include btn-primary;
+    height: 49px;
+    padding: 0 22px;
+    font-size: 18px;
+  }
+}

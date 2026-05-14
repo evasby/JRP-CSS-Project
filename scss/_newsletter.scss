@@ -1,0 +1,109 @@
+@use 'variables' as *;
+@use 'mixins' as *;
+
+.newsletter {
+  padding: 60px 0;
+
+  @include desktop-up {
+    padding: 80px 0;
+  }
+
+  &__head {
+    text-align: center;
+    margin-bottom: 60px;
+  }
+
+  &__eyebrow { @include eyebrow; }
+
+  &__title {
+    @include section-heading;
+  }
+
+  &__grid {
+    display: flex;
+    flex-direction: column;
+    gap: 48px;
+    align-items: center;
+
+    @include desktop-up {
+      flex-direction: row;
+      gap: 60px;
+      align-items: center;
+    }
+  }
+
+  &__illustration {
+    flex: 1;
+    width: 100%;
+    max-width: 520px;
+
+    img {
+      width: 100%;
+      height: auto;
+    }
+  }
+
+  &__form-wrap {
+    flex: 1;
+    width: 100%;
+    max-width: 700px;
+  }
+
+  &__lead {
+    font-family: $font-input;
+    font-size: 18px;
+    line-height: 1.6;
+    color: $color-heading-alt;
+    opacity: 0.8;
+    margin: 0 0 32px;
+    text-align: center;
+
+    @include desktop-up {
+      text-align: left;
+    }
+  }
+
+  &__form {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  &__input {
+    width: 100%;
+    height: 64px;
+    padding: 0 32px;
+    background: #fff;
+    border: 1px solid rgba(0, 0, 0, 0.08);
+    border-radius: $radius-input;
+    font-family: $font-input;
+    font-size: clamp(16px, 2vw, 22px);
+    color: $color-heading;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.04);
+    transition: border-color $transition-fast, box-shadow $transition-fast;
+
+    @include desktop-up {
+      height: 77px;
+    }
+
+    &:focus {
+      outline: none;
+      border-color: $color-accent;
+      box-shadow: 0 8px 24px rgba(255, 102, 0, 0.18);
+    }
+
+    &::placeholder {
+      color: $color-muted;
+    }
+  }
+
+  &__submit {
+    @include btn-primary;
+    width: 100%;
+    height: 56px;
+
+    @include desktop-up {
+      height: 49px;
+    }
+  }
+}
