@@ -2,3 +2,5 @@ CLAUDE.md
 .claude/
 .codemie/
 .idea/
+.playwright-mcp/
+temp/

@@ -2,31 +2,35 @@
 @use 'mixins' as *;
 
 .footer {
-  border-top: 2px solid rgba(235, 234, 237, 0.5);
-  padding: 36px 0;
+  padding: 36px 0 32px;
 
-  &__inner {
+  &__main {
     display: flex;
     flex-direction: column;
     gap: 24px;
     align-items: center;
+    padding-bottom: 28px;
+    border-bottom: 1px solid $color-grey-border;
+    margin-bottom: 24px;
 
     @include desktop-up {
       flex-direction: row;
       justify-content: space-between;
-      gap: 32px;
+      align-items: center;
+      gap: 40px;
     }
   }
 
   &__brand {
     display: flex;
     align-items: center;
-    gap: 16px;
-    font-family: $font-ui;
-    font-size: 16px;
-    color: $color-heading-alt;
-    opacity: 0.7;
-    text-align: center;
+    gap: 24px;
+    flex-wrap: wrap;
+    justify-content: center;
+
+    @include desktop-up {
+      justify-content: flex-start;
+    }
 
     img {
       width: 90px;
@@ -34,11 +38,22 @@
     }
   }
 
+  &__copy {
+    font-family: $font-ui;
+    font-size: 16px;
+    color: $color-heading-alt;
+    margin: 0;
+  }
+
   &__nav {
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
     gap: 20px 32px;
+
+    @include desktop-up {
+      justify-content: flex-end;
+    }
 
     a {
       font-family: $font-ui;
@@ -50,19 +65,12 @@
     }
   }
 
-  &__socials {
-    display: flex;
-    gap: 20px;
-
-    a {
-      color: $color-heading-alt;
-      font-size: 18px;
-      transition: color $transition-fast, transform $transition-fast;
-
-      &:hover {
-        color: $color-accent;
-        transform: translateY(-2px);
-      }
+  &__bottom {
+    p {
+      font-family: $font-ui;
+      font-size: 16px;
+      color: $color-muted;
+      margin: 0;
     }
   }
 }

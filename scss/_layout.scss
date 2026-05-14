@@ -6,6 +6,11 @@
   max-width: $container-max;
   margin: 0 auto;
   padding: 0 clamp(20px, 5vw, $gutter-desktop);
+
+  @media (min-width: $container-max) {
+    padding-left: 60px;
+    padding-right: 60px;
+  }
 }
 
 .visually-hidden {

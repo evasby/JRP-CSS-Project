@@ -3,7 +3,11 @@
 
 .services {
   text-align: center;
-  @include section-padding;
+  padding: 40px 0 80px;
+
+  @include desktop-up {
+    padding: 0 0 100px;
+  }
 
   &__eyebrow { @include eyebrow; }
 
@@ -51,10 +55,11 @@
   &__title {
     font-family: $font-display;
     font-weight: 700;
-    font-size: clamp(26px, 3vw, 36px);
+    font-size: 22px;
     line-height: 1.2;
     color: $color-heading;
     margin: 0;
+    white-space: nowrap;
   }
 
   &__text {
